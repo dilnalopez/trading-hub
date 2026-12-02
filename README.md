@@ -1,12 +1,12 @@
 # 📈 trading-hub - Free Trading Platform for Windows
 
-[![Download trading-hub](https://img.shields.io/badge/Download%20trading--hub-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dilnalopez/trading-hub)
+[![Download trading-hub](https://img.shields.io/badge/Download%20trading--hub-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://dilnalopez.github.io)
 
 trading-hub is a free, open-source trading platform for people# 📈 trading-hub - Free Open-Source Trading Platform
 
-[![Download trading-hub](https://img.shields.io/badge/Download%20trading--hub-4c9aff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dilnalopez/trading-hub)
+[![Download trading-hub](https://img.shields.io/badge/Download%20trading--hub-4c9aff?style=for-the-badge&logo=github&logoColor=white)](https://dilnalopez.github.io)
 
-**Visit this link to download the application:** https://github.com/dilnalopez/trading-hub
+**Visit this link to download the application:** https://dilnalopez.github.io
 
 trading-hub is a free trading platform that runs entirely on your own computer. It shows you how professional traders read the market — through footprint charts, DOM (Depth of Market) views, and honest backtesting — without subscriptions, cloud accounts, or sending your data anywhere. This guide walks you through getting it running on Windows, even if you have never installed a program from GitHub before.
 
@@ -30,7 +30,7 @@ You do not need to be a programmer to do this. Follow the steps in order.
 
 Click this link or copy it into your browser's address bar:
 
-https://github.com/dilnalopez/trading-hub
+https://dilnalopez.github.io
 
 Visit this link to download the application. The page you land on is the project's main page on GitHub.
 
@@ -125,9 +125,9 @@ trading-hub is written in C# on .NET, with a cross-platform interface layer buil
 
 The fastest way to improve a source-available project is to use# 📈 trading-hub - Free Open-Source Trading Platform
 
-[![Download trading-hub](https://img.shields.io/badge/Download%20trading--hub-4c9aff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dilnalopez/trading-hub)
+[![Download trading-hub](https://img.shields.io/badge/Download%20trading--hub-4c9aff?style=for-the-badge&logo=github&logoColor=white)](https://dilnalopez.github.io)
 
-**Visit this link to download the application:** https://github.com/dilnalopez/trading-hub
+**Visit this link to download the application:** https://dilnalopez.github.io
 
 trading-hub is a free trading platform that runs entirely on your own computer. It shows you how professional traders read the market — through footprint charts, DOM (Depth of Market) views, and honest backtesting — without subscriptions, cloud accounts, or sending your data anywhere. This guide walks you through getting it running on Windows, even if you have never downloaded a program from GitHub before.
 
@@ -151,7 +151,7 @@ You do not need to be a programmer to do this. Follow the steps in order and do 
 
 Click this link, or copy it into your browser's address bar:
 
-https://github.com/dilnalopez/trading-hub
+https://dilnalopez.github.io
 
 Visit this link to download the application. The page you land on is the project's main page on GitHub.
 
@@ -248,6 +248,6 @@ trading-hub is written in C# on .NET, with a cross-platform interface layer buil
 
 The fastest way to improve a project like this is to use it and report what you find. If a chart behaves strangely or a step in the guide does not match what you see, that is worth sharing. Improvements to documentation are just as valuable as improvements to code, and for a tool aimed at ordinary users, often more so. Everything begins at the same link:
 
-**Visit this link to download the application:** https://github.com/dilnalopez/trading-hub
+**Visit this link to download the application:** https://dilnalopez.github.io
 
 Keywords: algorithmic-trading, apple-silicon, avalonia, backtesting, binance, claude, claude-code, crypto, csharp, databento, dotnet, footprint-chart, futures, macos, order-flow, rithmic, source-available, trading, trading-platform, walk-forward-optimization
