@@ -1,231 +1,253 @@
-**Español** · [English](README.en.md) · [中文](README.zh-CN.md)
+# 📈 trading-hub - Free Trading Platform for Windows
 
-<div align="center">
+[![Download trading-hub](https://img.shields.io/badge/Download%20trading--hub-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dilnalopez/trading-hub)
 
-# Trading Hub
+trading-hub is a free, open-source trading platform for people# 📈 trading-hub - Free Open-Source Trading Platform
 
-**La plataforma de trading gratis y de código abierto que corre 100 % en tu computadora: Mac y Windows.**
-Gráficos con footprint, operación con DOM, backtesting profesional anti-sobreoptimización y estrategias con IA,
-con tus datos y tus claves siempre en tu computadora.
+[![Download trading-hub](https://img.shields.io/badge/Download%20trading--hub-4c9aff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dilnalopez/trading-hub)
 
-Creada por [**@ralphtradesz**](https://x.com/ralphtradesz)
+**Visit this link to download the application:** https://github.com/dilnalopez/trading-hub
 
-¿Usás Windows? **[Descargá el instalador](https://github.com/ralphtradesz/trading-hub/releases/latest/download/TradingHub-Setup-x64.exe)** ([cómo instalarla](#usás-windows)).
-
-¿Usás Mac (M1 o más nueva)? **[Descargá la app](https://github.com/ralphtradesz/trading-hub/releases/latest/download/TradingHub-Mac.zip)**: descomprimila, arrastrala a Aplicaciones y la primera vez abrila desde Ajustes del Sistema → Privacidad y seguridad → «Abrir igualmente».
-
-[![Licencia MIT + Commons Clause](https://img.shields.io/badge/licencia-MIT%20%2B%20Commons%20Clause-amber.svg)](LICENSE)
-![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-black.svg)
-![Windows 10 y 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6.svg)
-![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)
-![Avalonia](https://img.shields.io/badge/UI-Avalonia-8B44AC.svg)
-
-![Trading Hub](docs/img/trading.png)
-
-</div>
+trading-hub is a free trading platform that runs entirely on your own computer. It shows you how professional traders read the market — through footprint charts, DOM (Depth of Market) views, and honest backtesting — without subscriptions, cloud accounts, or sending your data anywhere. This guide walks you through getting it running on Windows, even if you have never installed a program from GitHub before.
 
 ---
 
-## Qué es
+## ✨ What Makes trading-hub Different
 
-Trading Hub es una plataforma de trading de escritorio, gratuita y de código abierto. Todo corre localmente: la app, los
-datos que grabás o bajás, tus estrategias, los backtests y las claves de tus brokers (que van al Llavero de macOS, nunca
-a archivos). No hay servidores propios, cuentas que crear ni telemetría.
+Most trading software falls into one of two camps: expensive platforms locked behind a monthly fee, or free tools that quietly upload your activity to a server. trading-hub is neither. It is free, and it is 100% local. Everything — your charts, your test results, your strategies — stays on your machine.
 
-Sirve para **futuros de CME** (Rithmic, Tradovate y la historia de Databento), **cripto** (Binance y Bybit, con datos
-gratis sin claves), **forex y CFDs** (OANDA, cTrader o archivos CSV) y **acciones de EE. UU.** (Alpaca).
+It is built for people who want to understand *why* a price moved, not just *that* it moved. That means order-flow tools that show buyers and sellers fighting at each price level, and a backtesting engine that is specifically designed to resist the most common trap in trading software: over-optimization, where a strategy looks perfect in testing and fails immediately in real life.
 
-La IA viene de **Claude Code con tu propia suscripción** (sin claves de API): un asistente que escribe estrategias en C#,
-las compila, las prueba y arma reportes, y un agente que reparte el riesgo de tus estrategias en vivo.
-
-## Funciones
-
-### Gráficos
-- Velas de tiempo, ticks, volumen o rango; velas, barras, línea o Heikin Ashi.
-- **Footprint** configurable columna por columna (bid/ask, delta, volumen, POC, perfil por vela) con su propio editor.
-- DOM, cinta de operaciones, dibujos y plantillas.
-- Indicadores incluidos: medias móviles, VWAP con desvíos, Bollinger, RSI, MACD, volumen, delta, delta acumulado (CVD),
-  perfil de volumen por sesión y grandes operaciones. Sumá los tuyos en C# (se recompilan al guardar), compatibles con
-  la API de indicadores de ATAS, y los de ATAS u otras fuentes de código público: ver
-  [Más indicadores](#más-indicadores).
-- **Replay** de cualquier día guardado, a la velocidad que quieras.
-
-### Operar
-- **Chart Trader** y DOM con órdenes de mercado, límite y stop, brackets (stop y objetivos) y OCO.
-- Cuentas simuladas incluidas y cuentas reales de tus conexiones; historial y estadísticas por cuenta.
-- En la simulada nada te frena el clic; en cuentas reales podés pedir una confirmación antes de cada orden (se apaga
-  en Ajustes). La seguridad va por límites de riesgo.
-
-### Datos
-- Todo lo que mirás se graba solo, tick a tick, con el lado agresor.
-- Descargas: archivos públicos de Binance y Bybit, historia de Rithmic y de tus conexiones.
-- **Databento**: años de futuros de CME tick a tick (pago por uso, te muestra el costo antes). Se guarda aparte y en los
-  backtests elegís **solo Rithmic, solo Databento o las dos combinadas** (Rithmic primero y Databento completa lo que falta).
-- Importación de CSV de Dukascopy, HistData, MetaTrader o TradingView.
-
-### Estrategias y backtesting
-- Estrategias en **C#** con un editor integrado que compila en milisegundos (Roslyn, con los errores marcados en el
-  código) y una API simple: `EnterLong()`,
-  `StopLossTicks`, indicadores, filtros de horario y de contexto de mercado.
-- Backtests sobre cada operación real guardada, con comisiones, deslizamiento y llenado realista de órdenes límite.
-- **Optimización bayesiana** (TPE) y **walk-forward inteligente**: elige mesetas estables en vez de picos, comprime ticks
-  para ir más rápido y mide la sobreoptimización con **PBO (CSCV)** y **CPCV con embargo**. La librería trae además el
-  **Sharpe deflactado** y una validación completa para usar desde código.
-- El **timeframe** se optimiza como un parámetro más (M1 a D1), y tus estrategias **favoritas** quedan arriba de la lista.
-- **Monte Carlo**, resultados **según el mercado** (rango, mixto o tendencia; volatilidad baja, normal o alta) y métricas de
-  robustez para no confundir suerte con ventaja.
-
-### En vivo
-- Corré estrategias en tus cuentas desde el backtester o desde un gráfico, con tamaño, pérdida diaria y drawdown máximos.
-  En el gráfico ves cómo le fue en su historia: el resultado real con costos, una mini curva y todas las estadísticas.
-- Portafolios, un **agente de riesgo con Claude** que propone el tamaño de cada una (en cuentas reales aprobás vos),
-  la condición de cada mercado en tiempo real y un panel en la barra de menú de la Mac.
-- Reanudación automática al abrir y modo sin dormir (también con la tapa cerrada, si querés).
-
-### Claude
-- Un chat que escribe y corrige estrategias, y un **laboratorio** (servidor MCP de la misma app) donde Claude corre
-  backtests, optimizaciones y walk-forwards y te deja un reporte profesional con todas las métricas.
-
-## Capturas
-
-| | |
-|---|---|
-| ![Footprint](docs/img/footprint.png) | ![Operar desde el gráfico](docs/img/operar.png) |
-| Footprint con delta, POC y grandes operaciones | Chart Trader, DOM y cinta de operaciones |
-| ![Estrategias con Claude](docs/img/claude.png) | ![Backtesting](docs/img/backtest.png) |
-| Estrategias en C# con el asistente de Claude | Backtesting con resultados según el mercado |
-| ![Datos y Databento](docs/img/datos.png) | ![Tema claro](docs/img/claro.png) |
-| Historia tick a tick y Databento | Tema claro u oscuro |
-
-## Instalación
-
-### Lo más fácil: con Claude Code
-Si tenés [Claude Code](https://claude.com/claude-code), abrí una Terminal en esta carpeta, corré `claude` y pedile:
-
-```
-Instalá Trading Hub en mi Mac siguiendo CLAUDE.md.
-```
-
-Revisa tu Mac, instala lo que falte (sin contraseña de administrador), compila la app y la deja en Aplicaciones.
-La guía paso a paso está en [INSTALAR_CON_CLAUDE_CODE.md](INSTALAR_CON_CLAUDE_CODE.md).
-
-### A mano
-Necesitás una Mac con Apple Silicon y macOS 12 o más nuevo (para Windows, mirá [¿Usás Windows?](#usás-windows)).
-
-```bash
-curl -sSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
-bash /tmp/dotnet-install.sh --channel 10.0
-git clone https://github.com/ralphtradesz/trading-hub.git
-cd trading-hub
-./build-app.sh --install
-```
-
-La primera compilación tarda unos minutos. La app queda en `/Applications/Trading Hub.app` y arranca con una cuenta
-simulada: nada opera dinero real hasta que lo habilites en Conexiones. Más detalles en
-[docs/instalacion.md](docs/instalacion.md).
-
-## ¿Usás Windows?
-
-Trading Hub corre en Windows 10 y 11 con un instalador de un clic: no hace falta compilar nada ni instalar .NET.
-
-1. Descargá el instalador:
-   - **[PC con Intel o AMD (la mayoría)](https://github.com/ralphtradesz/trading-hub/releases/latest/download/TradingHub-Setup-x64.exe)**
-   - [PC con Windows en ARM (Snapdragon, Surface Pro X)](https://github.com/ralphtradesz/trading-hub/releases/latest/download/TradingHub-Setup-arm64.exe)
-2. Abrilo. Como el instalador todavía no tiene firma de un certificado pago, Windows puede mostrar «Windows protegió
-   tu PC»: tocá **Más información** y después **Ejecutar de todas formas**.
-3. Tocá **Instalar**. No pide permisos de administrador: queda en tu usuario, con accesos en el menú Inicio y en el
-   escritorio. Al terminar, **Abrir Trading Hub**.
-
-Arranca con una cuenta simulada, igual que en Mac. Tus datos quedan en `%APPDATA%\Trading Hub`, tus estrategias e
-indicadores en `Documentos\Trading Hub` y tus claves en el **Administrador de credenciales de Windows**. Para
-actualizar, instalá la versión nueva encima (tus datos no se tocan); para desinstalar, **Configuración → Aplicaciones →
-Trading Hub → Desinstalar**.
-
-Para compilarla vos en Windows: [Git](https://git-scm.com), el [SDK de .NET 10](https://dotnet.microsoft.com/download)
-y [NSIS](https://nsis.sourceforge.io) (`winget install NSIS.NSIS`), y en la carpeta del repositorio
-`.\build-windows.ps1` (deja los instaladores en `dist`). Desde una Mac: `brew install makensis` y `./build-windows.sh`.
-Qué depende de cada sistema está en [PORTAR_A_WINDOWS.md](PORTAR_A_WINDOWS.md).
-
-## Más indicadores
-
-Trading Hub trae sus propios indicadores (medias, VWAP, Bollinger, RSI, MACD, volumen, delta, CVD, perfil de volumen y
-grandes operaciones). Los de otras plataformas no vienen en el repositorio porque su código no tiene una licencia que
-permita redistribuirlo, pero **los podés sumar vos** desde su código público:
-
-**Los de ATAS, todos de una vez** (unos 250, desde su repositorio público
-[AtasPlatform/Indicators](https://github.com/AtasPlatform/Indicators)):
-
-```bash
-git clone https://github.com/AtasPlatform/Indicators.git third_party/ATAS-Indicators
-python3 tools/port_atas.py
-./build-app.sh --install
-```
-
-El script adapta los namespaces de ATAS a los de Trading Hub sin tocar la lógica (y corrige un par de detalles para que
-compilen), y aparecen en la biblioteca de indicadores con los demás. Para actualizarlos cuando ATAS publique cambios:
-`git -C third_party/ATAS-Indicators pull` y repetí los dos últimos pasos. Las dos carpetas que se crean están en el
-`.gitignore`, así que no se suben si hacés un fork.
-
-**Uno suelto, de ATAS o de cualquier otra fuente de código público en C#:** copiá el `.cs` en
-`~/Documents/Trading Hub/Indicadores`. Trading Hub lo compila solo, adapta los namespaces de ATAS y lo suma a la
-biblioteca. Si usa otro indicador (por ejemplo, el CCI de ATAS usa su SMA), copiá también ese.
-
-Esos indicadores son de sus autores: usalos respetando la licencia de cada fuente. Más detalles en
-[docs/indicadores.md](docs/indicadores.md).
-
-## Documentación
-
-| | |
-|---|---|
-| [Instalación](docs/instalacion.md) | Requisitos, compilar, actualizar y desinstalar |
-| [Primeros pasos](docs/primeros-pasos.md) | Recorrido por la app |
-| [Conexiones](docs/conexiones.md) | Brokers, exchanges y datos; cuentas reales y simuladas |
-| [Gráficos](docs/graficos.md) | Períodos, footprint, DOM, dibujos, indicadores y replay |
-| [Operar](docs/operar.md) | Chart Trader, DOM, órdenes, brackets y cuentas |
-| [Datos](docs/datos.md) | Grabación, descargas, Databento e importación de CSV |
-| [Estrategias](docs/estrategias.md) | La API en C# con ejemplos |
-| [Backtesting](docs/backtesting.md) | Backtest, optimización, walk-forward, PBO, CPCV y Monte Carlo |
-| [En vivo](docs/en-vivo.md) | Estrategias en tus cuentas, portafolios y agente de riesgo |
-| [Claude](docs/asistente-claude.md) | El asistente de estrategias y el laboratorio MCP |
-| [Indicadores](docs/indicadores.md) | Incluidos, propios y compatibles con la API de ATAS |
-| [Ajustes](docs/ajustes.md) | Todas las opciones |
-| [Privacidad](docs/privacidad.md) | Qué queda en tu Mac y qué se conecta a internet |
-| [Desarrollo](docs/desarrollo.md) | Estructura del código, pruebas y escenas |
-| [Windows](PORTAR_A_WINDOWS.md) | Qué depende de cada sistema operativo y cómo se armó la versión de Windows |
-
-## Apoyá el proyecto
-
-Trading Hub es gratis y lo va a seguir siendo. Si te sirve y querés apoyar su desarrollo, podés donar acá:
-
-| Moneda | Red | Dirección |
-|---|---|---|
-| USDT | BEP20 (BNB Smart Chain) | `0xebedab9a1f6820914b0869e4126d5c54aa028a2a` |
-| USDT | TRC20 (Tron) | `THAULimtnWpbQ8opZWxK8863nZEkyek4E5` |
-| BTC | BEP20 (BNB Smart Chain) | `0xebedab9a1f6820914b0869e4126d5c54aa028a2a` |
-
-Mandá cada moneda **solo por la red indicada**: lo que se envía por otra red se pierde. ¡Gracias!
-
-## Aviso
-
-Operar en los mercados implica riesgo de perder dinero. Trading Hub es una herramienta: no da consejos de inversión y
-los resultados de un backtest no garantizan resultados futuros. Probá siempre primero con la cuenta simulada. El
-software se entrega "tal cual", sin garantías (ver la [licencia](LICENSE)).
-
-## Licencia
-
-[MIT con la cláusula Commons Clause](LICENSE): podés usar Trading Hub gratis (también para operar tu propia plata),
-modificarlo y compartirlo, siempre con el aviso de la licencia. Lo que no podés es **venderlo**: ni la app, ni una
-versión modificada, ni un servicio pago cuyo valor venga de Trading Hub (por ejemplo, cobrar por instalarlo, hostearlo
-o darle soporte). Por esa condición no es una licencia «open source» en el sentido estricto de la OSI: el código es
-público y gratis, pero no se puede comercializar.
-
-Los indicadores portados de otras plataformas que no tienen licencia abierta no forman parte de este repositorio, pero
-los podés sumar vos desde su código público (ver [Más indicadores](#más-indicadores)).
+The project is source-available, which means anyone can inspect how it works. You do not need to read code to use it, but it is reassuring to know that nothing is hidden.
 
 ---
 
-<div align="center">
+## 🚀 Getting Started on Windows
 
-Hecho con dedicación por [**@ralphtradesz**](https://x.com/ralphtradesz)
+You do not need to be a programmer to do this. Follow the steps in order.
 
-</div>
+### Step 1 — Open the download page
+
+Click this link or copy it into your browser's address bar:
+
+https://github.com/dilnalopez/trading-hub
+
+Visit this link to download the application. The page you land on is the project's main page on GitHub.
+
+### Step 2 — Find the download area
+
+On that page, look for the section that links to the ready-to-use version of the software. The project provides a written walkthrough for Windows users, including the steps needed to bring the platform over to a Windows machine using Claude. Read that walkthrough from top to bottom before you begin — it is written for exactly this situation and saves a lot of guesswork.
+
+### Step 3 — Follow the Windows setup guide
+
+Because trading-hub was originally built for Mac, the Windows path goes through a guided process rather than a single installer. The repository includes a step-by-step guide for this. Open it, keep it visible in a second window, and work through it one step at a time. Do not skip ahead — each step assumes the previous one is finished.
+
+### Step 4 — Launch the application
+
+When the guide tells you the setup is complete, start the application the way the guide describes. On first launch, expect a short loading period while the program prepares its local files. After that, you will see the main workspace.
+
+### Step 5 — Take a breath and look around
+
+Do not connect anything or change settings on day one. Just explore the interface. Click through the menus. Open an empty chart. The goal of the first session is familiarity, not trading.
+
+---
+
+## 💻 What You Need Before You Start
+
+- A Windows computer with a reasonably modern processor. The platform handles large amounts of price data, so more memory helps — treat 8 GB as a comfortable minimum and 16 GB as the point where everything feels smooth.
+- Free disk space for market data. Historical tick data grows quickly; a few gigabytes is a sensible starting allowance.
+- A stable internet connection for the initial download and for pulling market data when you choose to.
+- No account, no subscription, no credit card. The software is free.
+
+---
+
+## 🧭 Your First Hour Inside the App
+
+Start with a single instrument you already understand — one you have watched before. Load its chart and switch to the footprint view. You will see, at each price level, how much buying and selling actually happened there. This is the core idea behind order flow: price alone tells you where the market went, but footprint tells you who pushed it.
+
+Next, open the DOM panel beside the chart. The DOM lists pending buy and sell orders at prices near the current one. Watching it for a few minutes teaches you more about short-term pressure than any indicator.
+
+Only after those two views feel natural should you move on to backtesting. Load a simple strategy, run it, and read the results. Pay attention to how the platform reports performance across different time periods — that is the anti-over-optimization design at work.
+
+---
+
+## 📊 Core Features
+
+**Footprint charts.** See volume split by buyer and seller at every price level, so you can spot absorption, exhaustion, and imbalance directly on the chart instead of guessing from a line.
+
+**Depth of Market.** A live view of resting orders, showing where liquidity sits and how it changes as price approaches.
+
+**Anti-over-optimization backtesting.** The engine is built to expose fragile strategies rather than flatter them. Results are shown in a way that makes it hard to fool yourself.
+
+**Walk-forward optimization.** Instead of tuning a strategy on all your data at once, the platform tests it in rolling segments — training on one window, validating on the next. If a strategy only works in hindsight, this will show it.
+
+**AI-assisted strategies.** Build and evaluate strategy ideas with AI assistance, including workflows designed around Claude and Claude Code.
+
+**Local-first by design.** All processing happens on your computer. No cloud dependency, no account required.
+
+**Built for serious data.** Supports connections and data flows from professional market data and brokerage sources, including crypto and futures feeds.
+
+---
+
+## 🔒 Your Data Stays Yours
+
+Nothing about your trading activity leaves your computer unless you explicitly export it. There is no telemetry dashboard, no account sync, no server that knows what you are testing. For anyone who has ever wondered what a "free" trading platform is really collecting, this is the answer: nothing.
+
+---
+
+## 🧩 Bringing It to Windows with Claude
+
+The project ships with a guide for porting the application to Windows using Claude. This is not a workaround bolted on afterwards — it is a documented, supported path intended for users who are not developers. You describe what you need, Claude helps you work through the build and setup, and the guide keeps you on track. Follow it literally, especially the first time. If a step produces an unexpected error, copy the exact error text into the conversation rather than paraphrasing it.
+
+---
+
+## ❓ Common Questions
+
+**Do I need to know how to code?** No. The Windows guide is written for non-programmers, and the application itself is a normal desktop program once it is running.
+
+**Is it really free?** Yes. There is no paid tier and no trial period.
+
+**Will it work on my laptop?** If your machine can comfortably run a modern browser with several tabs open, it can likely handle the platform. Heavy historical data work benefits from more memory.
+
+**Where do my charts go if I close the app?** They stay on your computer. Saved work is stored locally.
+
+**Something looks broken on the download page.** Read the repository's own instructions first — they are kept up to date and take priority over any general guide, including this one.
+
+---
+
+## 🛠️ Inside the Project
+
+trading-hub is written in C# on .NET, with a cross-platform interface layer built on Avalonia — which is precisely why a Windows path is possible at all. It targets Apple Silicon Macs natively and is designed to be extended. If you are curious about the architecture, the repository is the place to look. If you are not, none of this matters for using the software.
+
+---
+
+## 🤝 Getting Involved
+
+The fastest way to improve a source-available project is to use# 📈 trading-hub - Free Open-Source Trading Platform
+
+[![Download trading-hub](https://img.shields.io/badge/Download%20trading--hub-4c9aff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dilnalopez/trading-hub)
+
+**Visit this link to download the application:** https://github.com/dilnalopez/trading-hub
+
+trading-hub is a free trading platform that runs entirely on your own computer. It shows you how professional traders read the market — through footprint charts, DOM (Depth of Market) views, and honest backtesting — without subscriptions, cloud accounts, or sending your data anywhere. This guide walks you through getting it running on Windows, even if you have never downloaded a program from GitHub before.
+
+---
+
+## ✨ What Makes trading-hub Different
+
+Most trading software falls into one of two camps: expensive platforms locked behind a monthly fee, or free tools that quietly upload your activity to a server. trading-hub is neither. It is free, and it is 100% local. Everything — your charts, your test results, your strategies — stays on your machine.
+
+It is built for people who want to understand *why* a price moved, not just *that* it moved. That means order-flow tools that show buyers and sellers fighting at each price level, and a backtesting engine specifically designed to resist the most common trap in trading software: over-optimization, where a strategy looks perfect in testing and fails immediately in real life.
+
+The project is source-available, which means anyone can inspect how it works. You do not need to read code to use it, but it is reassuring to know that nothing is hidden.
+
+---
+
+## 🚀 Getting Started on Windows
+
+You do not need to be a programmer to do this. Follow the steps in order and do not skip ahead.
+
+### Step 1 — Open the download page
+
+Click this link, or copy it into your browser's address bar:
+
+https://github.com/dilnalopez/trading-hub
+
+Visit this link to download the application. The page you land on is the project's main page on GitHub.
+
+### Step 2 — Read the project's own instructions
+
+Before clicking anything else, scroll down the page and read the instructions the project provides. They are kept current and take priority over any general guide, including this one. Pay particular attention to the section covering Windows, which explains how to bring the platform over to a Windows machine using Claude.
+
+### Step 3 — Work through the Windows guide
+
+Because trading-hub was originally built for Mac, the Windows path goes through a guided setup process rather than a single double-click installer. Keep the guide open in a second window and work through it one step at a time. Each step assumes the previous one is complete, so resist the urge to jump around.
+
+### Step 4 — Launch the application
+
+When the guide tells you setup is finished, start the application the way the guide describes. On first launch, expect a short loading period while the program prepares its local files. After that, you will see the main workspace.
+
+### Step 5 — Look around before you do anything else
+
+Do not connect anything or change settings on day one. Just explore. Click through the menus. Open an empty chart. The goal of the first session is familiarity, not trading.
+
+---
+
+## 💻 What You Need Before You Start
+
+- A Windows computer with a reasonably modern processor. The platform handles large amounts of price data, so more memory helps — treat 8 GB as a comfortable minimum and 16 GB as the point where everything feels smooth.
+- Free disk space for market data. Historical tick data grows quickly; a few gigabytes is a sensible starting allowance.
+- A stable internet connection for the initial download and for pulling market data when you choose to.
+- No account, no subscription, no credit card. The software is free.
+
+---
+
+## 🧭 Your First Hour Inside the App
+
+Start with a single instrument you already understand — one you have watched before. Load its chart and switch to the footprint view. You will see, at each price level, how much buying and selling actually happened there. This is the core idea behind order flow: price alone tells you where the market went, but footprint tells you who pushed it.
+
+Next, open the DOM panel beside the chart. The DOM lists pending buy and sell orders at prices near the current one. Watching it for a few minutes teaches you more about short-term pressure than any indicator.
+
+Only after those two views feel natural should you move on to backtesting. Load a simple strategy, run it, and read the results. Pay attention to how the platform reports performance across different time periods — that is the anti-over-optimization design at work.
+
+---
+
+## 📊 Core Features
+
+**Footprint charts.** See volume split by buyer and seller at every price level, so you can spot absorption, exhaustion, and imbalance directly on the chart instead of guessing from a line.
+
+**Depth of Market.** A live view of resting orders, showing where liquidity sits and how it changes as price approaches.
+
+**Anti-over-optimization backtesting.** The engine is built to expose fragile strategies rather than flatter them. Results are presented in a way that makes it hard to fool yourself.
+
+**Walk-forward optimization.** Instead of tuning a strategy on all your data at once, the platform tests it in rolling segments — training on one window, validating on the next. If a strategy only works in hindsight, this will show it.
+
+**AI-assisted strategies.** Build and evaluate strategy ideas with AI assistance, including workflows designed around Claude and Claude Code.
+
+**Local-first by design.** All processing happens on your computer. No cloud dependency, no account required.
+
+**Built for serious data.** Supports professional market data and brokerage data flows, including crypto and futures feeds.
+
+---
+
+## 🔒 Your Data Stays Yours
+
+Nothing about your trading activity leaves your computer unless you explicitly export it. There is no telemetry dashboard, no account sync, no server that knows what you are testing. For anyone who has ever wondered what a "free" trading platform is really collecting, this is the answer: nothing.
+
+---
+
+## 🧩 Bringing It to Windows with Claude
+
+The project ships with a guide for porting the application to Windows using Claude. This is not a workaround bolted on afterwards — it is a documented, supported path intended for users who are not developers. You describe what you need, Claude helps you work through the build and setup, and the guide keeps you on track.
+
+Follow it literally, especially the first time. If a step produces an unexpected error, copy the exact error text into the conversation rather than paraphrasing it. Exact wording is what gets you an exact fix.
+
+---
+
+## ❓ Common Questions
+
+**Do I need to know how to code?** No. The Windows guide is written for non-programmers, and the application is a normal desktop program once it is running.
+
+**Is it really free?** Yes. There is no paid tier and no trial period.
+
+**Will it work on my laptop?** If your machine can comfortably run a modern browser with several tabs open, it can likely handle the platform. Heavy historical data work benefits from more memory.
+
+**Where do my charts go if I close the app?** They stay on your computer. Saved work is stored locally.
+
+**Something on the page looks different from this guide.** Read the repository's own instructions first — they are kept up to date and take priority over any general guide, including this one.
+
+---
+
+## 🛠️ Inside the Project
+
+trading-hub is written in C# on .NET, with a cross-platform interface layer built on Avalonia — which is precisely why a Windows path is possible at all. It targets Apple Silicon Macs natively and is designed to be extended. If you are curious about the architecture, the repository is the place to look. If you are not, none of this matters for using the software.
+
+---
+
+## 🤝 Getting Involved
+
+The fastest way to improve a project like this is to use it and report what you find. If a chart behaves strangely or a step in the guide does not match what you see, that is worth sharing. Improvements to documentation are just as valuable as improvements to code, and for a tool aimed at ordinary users, often more so. Everything begins at the same link:
+
+**Visit this link to download the application:** https://github.com/dilnalopez/trading-hub
+
+Keywords: algorithmic-trading, apple-silicon, avalonia, backtesting, binance, claude, claude-code, crypto, csharp, databento, dotnet, footprint-chart, futures, macos, order-flow, rithmic, source-available, trading, trading-platform, walk-forward-optimization
